@@ -91,10 +91,45 @@ class TBTD_Player {
 					'stop'        => __( 'Stop', 'translation-drill' ),
 					'loading'     => __( 'Loading', 'translation-drill' ),
 					'next'        => __( 'Next →', 'translation-drill' ),
-					'restart'     => __( 'Back to 1 ↺', 'translation-drill' ),
+					// Shown in Next's place once the last model answer is open.
+					// Rotated as in TBT Swipe, never the same one twice running.
+					// Stored without terminal punctuation: the templates add it.
+					'praise'      => array(
+						__( 'Well done', 'translation-drill' ),
+						__( 'Good job', 'translation-drill' ),
+						__( 'Nice work', 'translation-drill' ),
+						__( 'You rock', 'translation-drill' ),
+						__( 'Way to go', 'translation-drill' ),
+						__( 'Brilliant', 'translation-drill' ),
+						__( 'Keep it up', 'translation-drill' ),
+						__( 'Outstanding', 'translation-drill' ),
+						__( 'Superb', 'translation-drill' ),
+						__( 'That\'s the way', 'translation-drill' ),
+						__( 'You did it', 'translation-drill' ),
+					),
+					/* translators: 1: a praise phrase, 2: the student's first name */
+					'praiseName'   => __( '%1$s, %2$s!', 'translation-drill' ),
+					/* translators: %1$s: a praise phrase */
+					'praiseNoName' => __( '%1$s!', 'translation-drill' ),
 				),
+				'learnerName' => self::learner_name(),
 			)
 		);
+	}
+
+	/**
+	 * The student's first name for the closing praise, as in TBT Swipe: the
+	 * display name when there is no first name, empty when there is neither.
+	 *
+	 * @return string
+	 */
+	private static function learner_name() {
+		$user = wp_get_current_user();
+		if ( ! $user || ! $user->exists() ) {
+			return '';
+		}
+		$name = trim( (string) $user->first_name );
+		return '' !== $name ? $name : trim( (string) $user->display_name );
 	}
 
 	/**
@@ -296,6 +331,7 @@ class TBTD_Player {
 					<?php endif; ?>
 				</p>
 				<button type="button" class="tbtd-p-btn" data-role="next"><?php esc_html_e( 'Next →', 'translation-drill' ); ?></button>
+				<p class="tbtd-p-praise" data-role="praise" aria-live="polite" hidden></p>
 			</div>
 
 			<script type="application/json" data-role="drill-data"><?php echo wp_json_encode( $data, JSON_HEX_TAG | JSON_HEX_AMP ); ?></script>

@@ -25,6 +25,10 @@
  * moment the student opens the model answer on the last sentence. The score
  * is model answers opened out of sentences. There is a heartbeat while the
  * student works. The last sentence reached is remembered per drill in this browser.
+ *
+ * The last sentence has no Next button. Once its model answer is open, a
+ * line of praise with the student's first name takes Next's place, its
+ * phrase rotated as in TBT Swipe.
  */
 ( function () {
 	'use strict';
@@ -337,15 +341,53 @@
 			}
 
 			$( 'prev' ).disabled = i === 0;
-			$( 'next' ).textContent = i === items.length - 1 ? t.restart : t.next;
+
+			// Last sentence: no Next. Its slot stays reserved (visibility, not
+			// display) so the nav does not shift, and the praise appears there
+			// once the last model answer has been opened.
+			var last = i === items.length - 1;
+			var praised = last && st.checked;
+			if ( praised && ! praiseText ) {
+				praiseText = praiseLine();
+			}
+			$( 'next' ).hidden = praised;
+			$( 'next' ).style.visibility = last ? 'hidden' : '';
+			$( 'praise' ).hidden = ! praised;
+			$( 'praise' ).textContent = praised ? praiseText : '';
+		}
+
+		/* Picked once per page load, at the first opening of the last model
+		   answer, so it does not change while the student moves around. The
+		   previous pick is kept for the tab, so a repeat run gets a new one. */
+		var praiseText = '';
+		var lastPraise = -1;
+		try {
+			lastPraise = parseInt( window.sessionStorage.getItem( 'tbtd_praise' ), 10 );
+		} catch ( e ) {}
+
+		function praiseLine() {
+			var list = t.praise || [];
+			var name = typeof cfg.learnerName === 'string' ? cfg.learnerName : '';
+			if ( ! list.length ) {
+				return name;
+			}
+			var k = Math.floor( Math.random() * list.length );
+			if ( list.length > 1 && k === lastPraise ) {
+				k = ( k + 1 + Math.floor( Math.random() * ( list.length - 1 ) ) ) % list.length;
+			}
+			try {
+				window.sessionStorage.setItem( 'tbtd_praise', String( k ) );
+			} catch ( e ) {}
+			return name ? fmt( t.praiseName, list[ k ], name ) : fmt( t.praiseNoName, list[ k ] );
 		}
 
 		function go( k ) {
-			if ( k < 0 ) {
+			// No wrapping: the last sentence ends the drill.
+			if ( k < 0 || k >= items.length ) {
 				return;
 			}
 			stopAudio();
-			i = k % items.length;
+			i = k;
 			try {
 				window.localStorage.setItem( storeKey, String( i ) );
 			} catch ( e ) {}
