@@ -257,6 +257,11 @@ class TBTD_API {
 	 * failure this guards against is the "textbook" sentence with a linking
 	 * word or a structure squeezed in to show grammar off — nic na siłę.
 	 *
+	 * Rule 5 asks for a spread of linkers across the set (cause, result,
+	 * contrast, addition — the "Developing an Argument" map). Without it the
+	 * model joins almost every sentence with "so". Each linker is used once
+	 * per set, and the level ladder keeps formal ones out of A1–B1 drills.
+	 *
 	 * @return string
 	 */
 	private static function generate_system_prompt() {
@@ -268,13 +273,23 @@ class TBTD_API {
 			. "2. If a vocabulary area is given, every sentence belongs to it. If a grammar topic is given, every sentence uses it, "
 			. "naturally.\n"
 			. "3. Each sentence contains at least one useful expression, collocation or phrase worth practising.\n"
-			. "4. Use simple, natural, everyday spoken English that a real person would actually say. One clear idea per sentence. "
-			. "Do not force in linking words such as \"although\", \"while\" or \"whereas\", and do not squeeze in structures just to "
-			. "show the grammar. Nothing forced.\n"
-			. "5. Vary the subjects and the openings: not every sentence starts with \"I\".\n"
-			. "6. Use British English spelling, and contractions where they are natural.\n"
-			. "7. Never use square brackets or the | character.\n"
-			. "8. Do not repeat or closely paraphrase any sentence in the avoid list.\n\n"
+			. "4. Use natural English that a real person would actually say. Do not squeeze in structures just to show the grammar. "
+			. "Nothing forced.\n"
+			. "5. Across the set, vary how ideas are connected inside a sentence. Students should meet many different linking words, "
+			. "not the same one again and again. Draw on these groups and mix them:\n"
+			. "   - cause: because, since, as, due to, owing to, thanks to, on account of, the reason … is\n"
+			. "   - result: so, that's why, as a result, which means, therefore, consequently\n"
+			. "   - contrast: but, although, even though, though, despite, in spite of, however, even so, on the other hand\n"
+			. "   - addition: and, as well as, besides, what's more, not only … but also\n"
+			. "   - time and condition: when, while, before, after, as soon as, if, unless\n"
+			. "   Use each linking word at most once in the whole set — this includes \"so\" and \"because\". Do not use the same "
+			. "group for more than two sentences. A sentence may also have no linking word at all, but most should have one. "
+			. "Pick linking words that fit the level: at A1–A2 only and, but, because, so, when, if, before, after; at B1 also "
+			. "although, even though, since, as, that's why, as a result, as well as, unless, while; from B2 the whole list.\n"
+			. "6. Vary the subjects and the openings: not every sentence starts with \"I\".\n"
+			. "7. Use British English spelling, and contractions where they are natural.\n"
+			. "8. Never use square brackets or the | character.\n"
+			. "9. Do not repeat or closely paraphrase any sentence in the avoid list.\n\n"
 			. "Return ONLY a JSON object, no markdown: {\"sentences\":[\"...\",\"...\"]}";
 	}
 
