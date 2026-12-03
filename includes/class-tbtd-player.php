@@ -146,7 +146,12 @@ class TBTD_Player {
 			return $audio;
 		}
 		$audio = array();
-		if ( function_exists( 'tbt_fc_tts_proxy' ) && '' !== (string) get_option( 'tbt_fc_elevenlabs_api_key', '' ) ) {
+		// Flashcards 2.7.0+ knows about keys in TBT → AI Keys; older versions
+		// only about their own settings key (1.11.0).
+		$ready = function_exists( 'tbt_fc_tts_ready' )
+			? tbt_fc_tts_ready()
+			: '' !== (string) get_option( 'tbt_fc_elevenlabs_api_key', '' );
+		if ( function_exists( 'tbt_fc_tts_proxy' ) && $ready ) {
 			$audio = array(
 				'ttsUrl'    => admin_url( 'admin-ajax.php' ),
 				'ttsAction' => 'tbt_fc_tts',
