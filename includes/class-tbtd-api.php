@@ -21,6 +21,16 @@ class TBTD_API {
 	const SWIPE_MODEL_OPTION = 'tbts_model';
 
 	/**
+	 * Whether TBT → AI Keys (TBT Hub 1.7.0+) holds a key for Drill. When it
+	 * does, every call goes through Hub; otherwise the old path runs.
+	 *
+	 * @return bool
+	 */
+	public static function uses_hub() {
+		return class_exists( 'TBT_AI' ) && TBT_AI::has_key( 'drill' );
+	}
+
+	/**
 	 * The key in use: this plugin's own, else Swipe's, else ''.
 	 *
 	 * @return string
@@ -132,6 +142,28 @@ class TBTD_API {
 	 * @return string|WP_Error The message content.
 	 */
 	private static function chat( $system, $user, $max_tokens ) {
+		// TBT Hub 1.7.0+ with a key in the Drill row of TBT → AI Keys: Drill's
+		// own key and model, the Anthropic backup, and the spend log (1.10.0).
+		if ( self::uses_hub() ) {
+			$result = TBT_AI::text(
+				'drill',
+				array(
+					'system'        => $system,
+					'user'          => $user,
+					'max_tokens'    => (int) $max_tokens,
+					'json'          => true,
+					'timeout'       => 150,
+					'reasoning'     => 'low',
+					// Used only when the Drill row in AI Keys has no model.
+					'default_model' => self::model(),
+				)
+			);
+			if ( is_wp_error( $result ) ) {
+				return new WP_Error( 'tbtd_api_error', sanitize_text_field( $result->get_error_message() ) );
+			}
+			return (string) $result['text'];
+		}
+
 		$api_key = self::api_key();
 		if ( '' === $api_key ) {
 			return new WP_Error(
