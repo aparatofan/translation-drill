@@ -146,6 +146,8 @@
 		var body = new URLSearchParams();
 		body.append( 'action', cfg.ttsAction );
 		body.append( 'nonce', cfg.ttsNonce );
+		// Which AI Keys audio key pays, and which Spend line counts it (1.11.0).
+		body.append( 'tool', 'drill' );
 		body.append( 'text', text );
 		return fetch( cfg.ttsUrl, {
 			method: 'POST',
