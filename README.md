@@ -28,7 +28,7 @@ When a student opens the model answer on the last sentence, the drill records on
    - **Teacher page** with `[tbt_drill_builder]`
    - **Student page** with `[tbt_drill]`
 3. Go to **TBT → Translation Drill Settings** and choose both pages.
-4. The OpenAI key: if **TBT Swipe** already has one, it is used automatically. Enter a key here only to use a different one. The model works the same way (own setting → Swipe's → `gpt-4o-mini`).
+4. The AI key: since 1.10.0, when **TBT → AI Keys** (TBT Hub 1.7.0+) has a key in the Translation Drill row, Drill uses that key and model, falls back to the Anthropic backup when OpenAI fails, and every call shows in AI Keys → Spend. Otherwise, as before: own key here, else TBT Swipe's; model: own setting → Swipe's → `gpt-4o-mini`.
 5. **Exclude both pages from page caching** (LiteSpeed, WP Rocket, Cloudflare). The plugin sends no-cache headers and `DONOTCACHEPAGE`, but a cache rule configured to ignore them would serve one visitor's nonce or drill to another.
 
 The plugin lives under the **TBT** hub menu when TBT Hub is active (**TBT → Translation Drill**, **TBT → Translation Drill Settings**), and falls back to its own top-level menu otherwise.

@@ -146,6 +146,19 @@ class TBTD_Settings {
 		?>
 		<div class="wrap">
 			<h1><?php esc_html_e( 'Translation Drill Settings', 'translation-drill' ); ?></h1>
+			<?php if ( TBTD_API::uses_hub() ) : ?>
+				<div class="notice notice-info inline">
+					<p>
+						<?php
+						printf(
+							/* translators: %s: link to TBT → AI Keys */
+							esc_html__( 'Translation Drill uses the key and model from %s. The key and model below are only a fallback if that key is removed.', 'translation-drill' ),
+							'<a href="' . esc_url( admin_url( 'admin.php?page=tbt-hub-ai-keys' ) ) . '">TBT → AI Keys</a>'
+						);
+						?>
+					</p>
+				</div>
+			<?php endif; ?>
 			<form method="post" action="options.php">
 				<?php settings_fields( self::GROUP ); ?>
 
